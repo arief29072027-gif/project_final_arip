@@ -1,0 +1,69 @@
+:root {
+    --bg-dark: #060b19;
+    --bg-panel: #0f172a;
+    --accent: #00d2ff;
+    --purple: #a855f7;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --sidebar-text: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+body { background: var(--bg-dark); color: var(--text); overflow-x: hidden; min-height: 100vh; }
+.app-container { display: flex; min-height: 100vh; width: 100%; }
+
+/* SIDEBAR LAYOUT */
+.sidebar { width: 280px; background: var(--bg-panel); border-right: 1px solid rgba(255,255,255,0.05); padding: 35px 25px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
+.logo { font-size: 1.4rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+.menu { display: flex; flex-direction: column; margin-top: 30px; flex: 1; }
+.menu-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin: 25px 0 10px; font-weight: 700; }
+.menu-btn { background: none; border: none; color: var(--sidebar-text); padding: 12px 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 0.95rem; border-radius: 8px; text-align: left; transition: 0.2s; width: 100%; }
+.menu-btn:hover { background: rgba(255,255,255,0.03); color: white; }
+.menu-btn.active { background: rgba(0, 210, 255, 0.1); color: var(--accent); font-weight: 700; }
+.btn-exit { background: none; border: 1px solid rgba(255,255,255,0.1); color: var(--muted); width: 100%; padding: 10px; border-radius: 6px; cursor: pointer; text-align: center; transition: 0.2s; }
+.btn-exit:hover { border-color: var(--accent); color: var(--accent); }
+
+/* CONTENT MAIN */
+.content-area { flex: 1; padding: 50px; background: var(--bg-dark); min-width: 0; }
+.section-title { font-size: 2rem; margin-bottom: 35px; border-left: 5px solid var(--accent); padding-left: 15px; font-weight: 700; }
+
+.materi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.materi-card { background: var(--bg-panel); padding: 25px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.02); }
+.materi-card i { font-size: 1.8rem; color: var(--accent); margin-bottom: 15px; }
+.materi-card h4 { font-size: 1.1rem; margin-bottom: 8px; color: white; }
+.materi-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+.playground-box { background: var(--bg-panel); padding: 35px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.4); margin-bottom: 30px; }
+
+/* INPUT BARIS PERSAMAAN */
+.spl-inputs { display: flex; flex-direction: column; gap: 20px; margin-bottom: 35px; }
+.persamaan-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 1.1rem; font-weight: 600; }
+.persamaan-row input { width: 75px; height: 45px; background: #1e293b; border: 1px solid #334155; color: white; text-align: center; border-radius: 6px; font-size: 1.1rem; }
+
+/* REUSABLE BUTTONS & DISPLAYS */
+.tools { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 25px; }
+.btn-tool { background: #334155; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 700; transition: 0.2s; display: flex; align-items: center; gap: 8px; }
+.btn-tool:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.btn-tool.cyan { background: var(--accent); color: var(--bg-dark); }
+.btn-tool.purple { background: var(--purple); color: white; }
+
+.result-display { margin-top: 30px; padding: 25px; background: rgba(5, 10, 24, 0.7); border-radius: 12px; line-height: 2; border-left: 4px solid var(--accent); overflow-x: auto; }
+.result-display h3 { font-size: 1.2rem; color: white; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+.result-display p { margin-bottom: 10px; color: #cbd5e1; }
+.text-cyan { color: var(--accent); font-weight: 600; }
+.text-purple { color: #d8b4fe; font-weight: 600; }
+
+.hidden { display: none !important; }
+
+/* RESPONSIVE LAYOUT SYSTEM */
+@media(max-width: 992px) {
+    .app-container { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; padding: 20px; }
+    .menu { flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .menu-btn { flex: 1; min-width: 140px; justify-content: center; font-size: 0.85rem; }
+    .menu-label, .sidebar-footer { display: none; }
+    .content-area { padding: 20px; }
+    .persamaan-row { justify-content: center; }
+    .tools { justify-content: center; }
+    .btn-tool { flex: 1; min-width: 140px; text-align: center; justify-content: center; }
+}

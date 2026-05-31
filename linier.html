@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ARIP.LOGIKA - Sistem Linear</title>
+    <link rel="stylesheet" href="linier.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-chart-line"></i> <span>AyIP<span style="color:var(--accent)">.LINIER</span></span>
+            </div>
+            <nav class="menu">
+                <div class="menu-label">Pusat Belajar</div>
+                <button class="menu-btn" id="btn-materi" onclick="switchTab('materi')"><i class="fa-solid fa-book-open"></i> Konsep & Teori Materi</button>
+                
+                <div class="menu-label">Kalkulator SPL</div>
+                <button class="menu-btn" id="btn-spl2v" onclick="switchTab('spl2v')"><i class="fa-solid fa-square-root-variable"></i> SPL 2 Variabel (SPLDV)</button>
+                <button class="menu-btn" id="btn-spl3v" onclick="switchTab('spl3v')"><i class="fa-solid fa-cubes"></i> SPL 3 Variabel (SPLTV)</button>
+            </nav>
+            <div class="sidebar-footer">
+                <a class="btn-exit" href="hal.2.html"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            <section id="tab-materi" class="tab-section hidden">
+                <h2 class="section-title">Eksplorasi Materi Sistem Persamaan Linear</h2>
+                
+                <div class="playground-box" style="margin-bottom: 25px;">
+                    <h3 style="color: var(--accent); margin-bottom: 12px;"><i class="fa-solid fa-graduation-cap"></i> Konsep Dasar & Bentuk Umum</h3>
+                    <p style="line-height: 1.6; color: #cbd5e1;">
+                        <b>Sistem Persamaan Linear (SPL)</b> adalah gabungan dari beberapa persamaan linear yang saling berkaitan untuk mencari satu nilai kesatuan variabel. Di sekolah, kita mempelajari dua jenis utama:
+                    </p>
+                    <div style="margin-top: 15px; padding-left: 10px; border-left: 3px solid var(--purple);">
+                        <p><b>1. Bentuk Umum SPLDV (2 Variabel):</b></p>
+                        \[ a_1x + b_1y = c_1 \]
+                        \[ a_2x + b_2y = c_2 \]
+                        <p style="margin-top: 10px;"><b>2. Bentuk Umum SPLTV (3 Variabel):</b></p>
+                        \[ a_1x + b_1y + c_1z = d_1 \]
+                        \[ a_2x + b_2y + c_2z = d_2 \]
+                        \[ a_3x + b_3y + c_3z = d_3 \]
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.4rem; margin: 30px 0 15px 0; color: white;"><i class="fa-solid fa-gears"></i> Panduan Alur Penyelesaian Tiap Metode</h3>
+                <div class="materi-grid">
+                    <div class="materi-card">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <h4>1. Metode Grafik</h4>
+                        <p>Langkahnya: Cari titik potong sumbu-X (saat y=0) dan titik potong sumbu-Y (saat x=0) dari masing-masing persamaan. Gambar kedua garis di bidang Kartesius. <b>Titik temu/potong antara kedua garis tersebut adalah jawabannya (HP).</b></p>
+                    </div>
+                    <div class="materi-card">
+                        <i class="fa-solid fa-arrows-spin"></i>
+                        <h4>2. Metode Substitusi</h4>
+                        <p>Langkahnya: Pisahkan satu variabel dari salah satu persamaan menjadi bentuk tunggal, contohnya \( x = \dots \) atau \( y = \dots \). Setelah itu, <b>masukkan (substitusikan) nilai persamaan tunggal itu ke dalam persamaan lainnya</b> untuk mengeliminasi variabel sementara.</p>
+                    </div>
+                    <div class="materi-card">
+                        <i class="fa-solid fa-scissors"></i>
+                        <h4>3. Metode Eliminasi</h4>
+                        <p>Langkahnya: Pilih variabel yang ingin dihilangkan. <b>Samakan angka koefisien variabel tersebut</b> dengan cara mengalikan seluruh baris persamaan dengan angka pengali tertentu. Jika tandanya sama (+ dan +) dikurangkan, jika beda (+ dan -) dijumlahkan.</p>
+                    </div>
+                    <div class="materi-card">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <h4>4. Metode Campuran</h4>
+                        <p>Langkahnya: Metode paling taktis. Lakukan <b>Metode Eliminasi terlebih dahulu</b> di awal untuk mendapatkan nilai variabel pertama secara cepat. Begitu nilai satu variabel ketemu, langsung <b>lakukan substitusi (masukkan nilainya)</b> ke persamaan awal untuk mendapatkan nilai variabel sisa.</p>
+                    </div>
+                    <div class="materi-card">
+                        <i class="fa-solid fa-table-cells"></i>
+                        <h4>5. Aturan Cramer (Matriks)</h4>
+                        <p>Langkahnya: Ubah SPL menjadi bentuk matriks koefisien. Cari Nilai Determinan Utama (\(D\)). Kemudian buat matriks \(Dx, Dy, Dz\) dengan cara mengganti kolom variabel target menggunakan kolom angka hasil sebelah kanan sama dengan. Nilai variabel didapat lewat rumus: \( x = \frac{Dx}{D} \).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-spl2v" class="tab-section hidden">
+                <h2 class="section-title">Kalkulator Multi-Metode SPLDV</h2>
+                <div class="playground-box">
+                    <p style="margin-bottom: 20px; color: var(--muted);">Format Input: Ax + By = C</p>
+                    
+                    <div class="spl-inputs">
+                        <div class="persamaan-row">
+                            <span>Persamaan 1 (P1):</span>
+                            <input type="number" id="a1" value="2"> <span>x +</span>
+                            <input type="number" id="b1" value="1"> <span>y =</span>
+                            <input type="number" id="c1" value="11">
+                        </div>
+                        <div class="persamaan-row">
+                            <span>Persamaan 2 (P2):</span>
+                            <input type="number" id="a2" value="1"> <span>x -</span>
+                            <input type="number" id="b2" value="3"> <span>y =</span>
+                            <input type="number" id="c2" value="-5">
+                        </div>
+                    </div>
+
+                    <div class="tools">
+                        <button class="btn-tool cyan" onclick="hitung2V('grafik')"><i class="fa-solid fa-chart-simple"></i> Metode Grafik</button>
+                        <button class="btn-tool cyan" onclick="hitung2V('substitusi')"><i class="fa-solid fa-arrows-spin"></i> Metode Substitusi</button>
+                        <button class="btn-tool cyan" onclick="hitung2V('eliminasi')"><i class="fa-solid fa-scissors"></i> Metode Eliminasi</button>
+                        <button class="btn-tool purple" onclick="hitung2V('campuran')"><i class="fa-solid fa-layer-group"></i> Metode Campuran</button>
+                        <button class="btn-tool purple" onclick="hitung2V('cramer')"><i class="fa-solid fa-table-cells"></i> Aturan Cramer</button>
+                    </div>
+                    
+                    <div id="res-2v" class="result-display hidden"></div>
+                </div>
+            </section>
+
+            <section id="tab-spl3v" class="tab-section hidden">
+                <h2 class="section-title">Kalkulator Multi-Metode SPLTV</h2>
+                <div class="playground-box">
+                    <p style="margin-bottom: 20px; color: var(--muted);">Format Input: Ax + By + Cz = D</p>
+                    
+                    <div class="spl-inputs">
+                        <div class="persamaan-row">
+                            <span>P1:</span>
+                            <input type="number" id="da1" value="1"> <span>x +</span>
+                            <input type="number" id="db1" value="1"> <span>y +</span>
+                            <input type="number" id="dc1" value="1"> <span>z =</span>
+                            <input type="number" id="dd1" value="6">
+                        </div>
+                        <div class="persamaan-row">
+                            <span>P2:</span>
+                            <input type="number" id="da2" value="1"> <span>x -</span>
+                            <input type="number" id="db2" value="2"> <span>y +</span>
+                            <input type="number" id="dc2" value="1"> <span>z =</span>
+                            <input type="number" id="dd2" value="3">
+                        </div>
+                        <div class="persamaan-row">
+                            <span>P3:</span>
+                            <input type="number" id="da3" value="2"> <span>x -</span>
+                            <input type="number" id="db3" value="1"> <span>y -</span>
+                            <input type="number" id="dc3" value="1"> <span>z =</span>
+                            <input type="number" id="dd3" value="-1">
+                        </div>
+                    </div>
+
+                    <div class="tools">
+                        <button class="btn-tool purple" onclick="hitung3V('cramer')"><i class="fa-solid fa-table-cells"></i> Aturan Cramer 3x3</button>
+                        <button class="btn-tool cyan" onclick="hitung3V('campuran')"><i class="fa-solid fa-layer-group"></i> Eliminasi & Substitusi</button>
+                    </div>
+                    
+                    <div id="res-3v" class="result-display hidden"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="linnier.js"></script>
+</body>
+</html>

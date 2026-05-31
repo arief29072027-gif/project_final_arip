@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobile View Test - Matrix Kalkulator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: #333;
+      }
+      .container {
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .device {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+      .device-header {
+        background: #222;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      .device iframe {
+        display: block;
+        border: none;
+      }
+      .iphone {
+        width: 375px;
+      }
+      .iphone iframe {
+        width: 375px;
+        height: 667px;
+      }
+      .note {
+        color: #ccc;
+        font-size: 12px;
+        margin-top: 10px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 style="color: white; text-align: center; margin: 20px 0">
+      📱 Responsive Layout Test
+    </h1>
+
+    <div class="container">
+      <div class="device iphone">
+        <div class="device-header">iPhone 8 (375×667)</div>
+        <iframe src="matrix.html?tab=k3x3"></iframe>
+      </div>
+    </div>
+
+    <div class="note">
+      ✅ Perbaikan Responsif HP:<br />
+      • Layout sidebar di atas<br />
+      • Input matriks stackable<br />
+      • Tombol lebih kecil & fit<br />
+      • Font size optimal untuk HP<br />
+    </div>
+  </body>
+</html>

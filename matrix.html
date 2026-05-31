@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ARIP.LOGIKA - Pusat Komputasi</title>
+    <link rel="stylesheet" href="matrix.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo" onclick="kembaliKeCover()" style="cursor: pointer;">
+                <i class="fa-solid fa-atom"></i> <span>Matrix<span style="color:var(--accent)"><br>Ayip</span></span>
+            </div>
+            <nav class="menu">
+                <div class="menu-label">Pusat Belajar</div>
+                <button class="menu-btn" id="btn-materi" onclick="switchTab('materi')"><i class="fa-solid fa-book"></i> Pengenalan & Rumus</button>
+                
+                <div class="menu-label">Kalkulator & Metode</div>
+                <button class="menu-btn" id="btn-k2x2" onclick="switchTab('k2x2')"><i class="fa-solid fa-calculator"></i> Matriks 2x2 (Lengkap)</button>
+                <button class="menu-btn" id="btn-k3x3" onclick="switchTab('k3x3')"><i class="fa-solid fa-cubes"></i> Matriks 3x3 (Lengkap)</button>
+                
+                <div class="menu-label">Latihan</div>
+                <button class="menu-btn" id="btn-kuis" onclick="switchTab('kuis')"><i class="fa-solid fa-gamepad"></i> Tantangan Kuis</button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn-exit" onclick="kembaliKeCover()"><i class="fa-solid fa-house"></i> Kembali ke Beranda</button>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            <section id="tab-materi" class="tab-section hidden">
+                <h2 class="section-title">Eksplorasi Konsep & Jenis Matriks</h2>
+                
+                <div class="playground-box" style="margin-bottom: 25px;">
+                    <h3 style="color: var(--accent); margin-bottom: 10px;"><i class="fa-solid fa-graduation-cap"></i> Apa itu Matriks?</h3>
+                    <p style="line-height: 1.6; color: #cbd5e1;">
+                        Secara sederhana, <b>Matriks</b> adalah sekumpulan bilangan, simbol, atau ekspresi yang disusun dalam bentuk baris (horizontal) dan kolom (vertikal) hingga membentuk susunan persegi atau persegi panjang. 
+                        Susunan ini biasanya diletakkan di dalam tanda kurung siku <span class="text-cyan">[ ]</span> atau kurung biasa <span class="text-cyan">( )</span>.
+                    </p>
+                    <p style="line-height: 1.6; color: #cbd5e1; margin-top: 10px;">
+                        Ukuran matriks disebut dengan <b>Ordo</b>, yang ditentukan oleh banyaknya baris (m) dikalikan banyaknya kolom (n), atau biasa ditulis <span class="text-purple">m &times; n</span>. Angka-angka di dalam matriks disebut sebagai elemen atau anggota matriks.
+                    </p>
+                </div>
+
+                <h3 style="font-size: 1.4rem; margin: 30px 0 15px 0; color: white;"><i class="fa-solid fa-layer-group"></i> Jenis-Jenis Matriks yang Wajib Diketahui</h3>
+                <div class="materi-grid" style="margin-bottom: 35px;">
+                    <div class="materi-card">
+                        <i class="fa-solid fa-arrows-left-right"></i>
+                        <h4>Matriks Baris & Kolom</h4>
+                        <p>Matriks Baris hanya memiliki satu baris saja, contohnya [1, 3, 5]. Kebalikannya, Matriks Kolom hanya memiliki satu kolom vertikal saja.</p>
+                    </div>
+                    <div class="materi-card">
+                        <i class="fa-solid fa-vector-square"></i>
+                        <h4>Matriks Persegi</h4>
+                        <p>Matriks yang memiliki jumlah baris dan kolom yang sama besar (m = n). Contohnya ordo 2x2 dan 3x3 yang bisa kamu hitung di kalkulator aplikasi ini.</p>
+                    </div>
+                    <div class="materi-card">
+                        <i class="fa-solid fa-fingerprint"></i>
+                        <h4>Matriks Identitas (I)</h4>
+                        <p>Matriks persegi yang elemen diagonal utamanya adalah angka 1, sedangkan elemen lainnya adalah 0. Berfungsi seperti angka 1 pada perkalian biasa.</p>
+                    </div>
+                    <div class="materi-card">
+                        <i class="fa-solid fa-circle"></i>
+                        <h4>Matriks Nol</h4>
+                        <p>Matriks yang seluruh elemen atau angka di dalamnya bernilai nol (0). Bisa berbentuk persegi maupun persegi panjang.</p>
+                    </div>
+                    <div class="materi-card">
+                        <i class="fa-solid fa-star-of-life"></i>
+                        <h4>Matriks Diagonal</h4>
+                        <p>Matriks persegi yang elemen di luar diagonal utamanya bernilai nol, sedangkan diagonal utamanya bebas diisi angka berapa saja selain nol.</p>
+                    </div>
+                    <div class="materi-card">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <h4>Matriks Transpos (Aᵀ)</h4>
+                        <p>Matriks baru yang diperoleh dengan cara menukar posisi elemen baris menjadi elemen kolom, dan elemen kolom menjadi elemen baris.</p>
+                    </div>
+                </div>
+
+                <div class="playground-box">
+                    <h3 style="color: var(--purple); margin-bottom: 10px;"><i class="fa-solid fa-lightbulb"></i> Buat Apa Kita Belajar Matriks?</h3>
+                    <p style="line-height: 1.6; color: #cbd5e1;">
+                        Di dunia nyata, matriks bukan sekadar tumpukan angka di atas kertas! Komputer melihat dunia menggunakan matriks. Beberapa fungsi vitalnya meliputi:
+                    </p>
+                    <ul style="margin-left: 20px; margin-top: 10px; color: #cbd5e1; line-height: 1.8;">
+                        <li><b>Pengolahan Gambar & Grafis (Pixel):</b> Setiap gambar digital atau filter foto yang kamu gunakan dibaca oleh komputer sebagai matriks baris dan kolom warna.</li>
+                        <li><b>Kriptografi (Keamanan Data):</b> Pesan rahasia di-enkripsi (dikunci) menggunakan perkalian matriks dan didekripsi kembali menggunakan invers matriks.</li>
+                        <li><b>Game 3D & Animasi:</b> Pergerakan karakter rotasi, translasi, dan perubahan ukuran objek grafis semuanya dihitung menggunakan transformasi matriks.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="tab-k2x2" class="tab-section hidden">
+                <h2 class="section-title">Kalkulator Matriks 2x2</h2>
+                <div class="playground-box">
+                    <div class="action-top">
+                        <button class="btn-tool dice" onclick="acakAngka(2)"><i class="fa-solid fa-dice"></i> Acak Angka 2x2</button>
+                    </div>
+                    <div class="matrix-inputs">
+                        <div class="matrix-unit">
+                            <label>Matriks Utama (A)</label>
+                            <div class="bracket-v m2x2">
+                                <input type="number" id="a11" value="3"> <input type="number" id="a12" value="2">
+                                <input type="number" id="a21" value="1"> <input type="number" id="a22" value="4">
+                            </div>
+                        </div>
+                        <div class="matrix-unit">
+                            <label>Matriks Pembantu (B)</label>
+                            <div class="bracket-v m2x2">
+                                <input type="number" id="b11" value="1"> <input type="number" id="b12" value="2">
+                                <input type="number" id="b21" value="3"> <input type="number" id="b22" value="1">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tools">
+                        <button class="btn-tool cyan" onclick="proses2x2('tambah')">A + B</button>
+                        <button class="btn-tool cyan" onclick="proses2x2('kali')">A &times; B</button>
+                        <button class="btn-tool purple" onclick="proses2x2('det')">Determinan (A)</button>
+                        <button class="btn-tool purple" onclick="proses2x2('adj')">Adjoin (A)</button>
+                        <button class="btn-tool purple" onclick="proses2x2('inv')">Invers (A)</button>
+                    </div>
+                    <div id="res-2x2" class="result-display hidden"></div>
+                </div>
+            </section>
+
+            <section id="tab-k3x3" class="tab-section hidden">
+                <h2 class="section-title">Kalkulator Matriks 3x3</h2>
+                <div class="playground-box">
+                    <div class="action-top" style="text-align: center; margin-bottom: 20px;">
+                        <button class="btn-tool dice" onclick="acakAngka(3)"><i class="fa-solid fa-dice"></i> Acak Angka 3x3</button>
+                    </div>
+                    <div class="matrix-inputs centered">
+                        <div class="matrix-unit">
+                            <label>Matriks Persegi (A) 3x3</label>
+                            <div class="bracket-v m3x3">
+                                <input type="number" id="c11" value="1"> <input type="number" id="c12" value="2"> <input type="number" id="c13" value="3">
+                                <input type="number" id="c21" value="0"> <input type="number" id="c22" value="1"> <input type="number" id="c23" value="4">
+                                <input type="number" id="c31" value="5"> <input type="number" id="c32" value="6"> <input type="number" id="c33" value="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tools centered">
+                        <button class="btn-tool purple" onclick="proses3x3('det')">Determinan (Sarrus)</button>
+                        <button class="btn-tool purple" onclick="proses3x3('adj')">Adjoin (Kofaktor)</button>
+                        <button class="btn-tool purple" onclick="proses3x3('inv')">Invers Matriks</button>
+                        <button class="btn-tool cyan" onclick="proses3x3('gauss')">Eliminasi Gauss</button>
+                        <button class="btn-tool cyan" onclick="proses3x3('jordan')">Gauss-Jordan</button>
+                    </div>
+                    <div id="res-3x3" class="result-display hidden"></div>
+                </div>
+            </section>
+
+            <section id="tab-kuis" class="tab-section hidden">
+                <h2 class="section-title">Evaluasi Kemampuan</h2>
+                <div class="kuis-container">
+                    <div id="kuis-soal"></div>
+                    <div class="kuis-answer">
+                        <input type="number" id="ans-user" placeholder="Jawaban...">
+                        <button onclick="cekKuis()">Kirim Jawaban</button>
+                    </div>
+                    <div id="kuis-msg" style="margin-top:20px; font-size:1.1rem;"></div>
+                    <button class="btn-tool" style="margin-top: 25px; background: #1e293b; color: white; width: 100%;" onclick="genKuis()">Ganti Soal Baru</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="matrix.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ARIP.GEOMETRI PRO - Mega Dashboard Geometri</title>
+    <link rel="stylesheet" href="statistik.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-shapes"></i> <span>GEO<span style="color:var(--magenta)">.AyIP</span></span>
+            </div>
+            <nav class="menu">
+                <div class="menu-label">Eksplorasi Dimensi</div>
+                <button class="menu-btn" id="btn-datar" onclick="switchTab('datar')"><i class="fa-solid fa-vector-square"></i> Kalkulator 2D (Datar)</button>
+                <button class="menu-btn" id="btn-ruang" onclick="switchTab('ruang')"><i class="fa-solid fa-cube"></i> Kalkulator 3D (Ruang)</button>
+                
+                <div class="menu-label">Zona Uji Nyali</div>
+                <button class="menu-btn" id="btn-kuis" onclick="switchTab('kuis')"><i class="fa-solid fa-gamepad"></i> Mini Kuis Interaktif</button>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="hal.2.html"><button class="btn-exit" onclick="alert('Kembali ke Beranda')"><i class="fa-solid fa-house"></i> Keluar</button>
+            </a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            <section id="tab-datar" class="tab-section hidden">
+                <h2 class="section-title text-cyan">Laboratorium Bangun Datar (2D)</h2>
+                
+                <div class="materi-grid">
+                    <div class="materi-card visual-card">
+                        <div class="shape-preview persegi"></div>
+                        <h4>Persegi</h4>
+                        <input type="number" id="2d-persegi-s" value="4" placeholder="Sisi (s)">
+                        <button class="btn-calc cyan" onclick="hitung2D('persegi')">Eksekusi</button>
+                        <div id="out-2d-persegi" class="mini-res"></div>
+                    </div>
+                    <div class="materi-card visual-card">
+                        <div class="shape-preview panjang"></div>
+                        <h4>Persegi Panjang</h4>
+                        <input type="number" id="2d-pp-p" value="6" placeholder="Panjang (p)">
+                        <input type="number" id="2d-pp-l" value="3" placeholder="Lebar (l)">
+                        <button class="btn-calc cyan" onclick="hitung2D('pp')">Eksekusi</button>
+                        <div id="out-2d-pp" class="mini-res"></div>
+                    </div>
+                    <div class="materi-card visual-card">
+                        <div class="shape-preview segitiga"></div>
+                        <h4>Segitiga Siku</h4>
+                        <input type="number" id="2d-segitiga-a" value="6" placeholder="Alas (a)">
+                        <input type="number" id="2d-segitiga-t" value="8" placeholder="Tinggi (t)">
+                        <button class="btn-calc cyan" onclick="hitung2D('segitiga')">Eksekusi</button>
+                        <div id="out-2d-segitiga" class="mini-res"></div>
+                    </div>
+                    <div class="materi-card visual-card">
+                        <div class="shape-preview lingkaran"></div>
+                        <h4>Lingkaran</h4>
+                        <input type="number" id="2d-lingkaran-r" value="7" placeholder="Jari-jari (r)">
+                        <button class="btn-calc cyan" onclick="hitung2D('lingkaran')">Eksekusi</button>
+                        <div id="out-2d-lingkaran" class="mini-res"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-ruang" class="tab-section hidden">
+                <h2 class="section-title text-purple">Laboratorium Bangun Ruang (3D)</h2>
+                
+                <div class="playground-box">
+                    <div class="control-panel">
+                        <label for="select-3d" style="font-weight: 700; color: var(--muted);">Pilih Objek Analisis:</label>
+                        <select id="select-3d" class="input-select" onchange="renderForm3D()">
+                            <option value="kubus">Kubus (Hexahedron)</option>
+                            <option value="balok">Balok (Prisma Segiempat)</option>
+                            <option value="tabung">Tabung (Silinder)</option>
+                            <option value="kerucut">Kerucut (Cone)</option>
+                            <option value="bola">Bola (Sphere)</option>
+                        </select>
+                    </div>
+
+                    <div id="form-3d-dinamis" style="margin: 25px 0;"></div>
+
+                    <button class="btn-tool purple" onclick="hitung3DPro()"><i class="fa-solid fa-gears"></i> Bedah Bangun Ruang</button>
+                    
+                    <div id="res-3d" class="result-display hidden"></div>
+                </div>
+            </section>
+
+            <section id="tab-kuis" class="tab-section hidden">
+                <h2 class="section-title text-magenta">Evaluasi Pemahaman Ruang</h2>
+                <div class="playground-box">
+                    <div id="kuis-container">
+                        <p class="soal-t" id="soal-teks">Berapakah jumlah titik sudut pada sebuah bangun ruang Kerucut?</p>
+                        <div class="opsi-group" id="opsi-wadah">
+                            </div>
+                    </div>
+                    <div id="skor-board" style="margin-top:20px; font-weight:700; color:var(--magenta);"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="statistik.js"></script>
+</body>
+</html>

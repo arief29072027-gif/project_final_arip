@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ARIP.CORE 3.0 - Mega Matrix Hacker</title>
+    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <div class="game-container">
+        <header class="status-bar">
+            <div class="brand"><i class="fa-solid fa-ghost"></i> AyIP.Game<span style="color:var(--neon-lime)">.v3</span></div>
+            <div class="stats">
+                <div class="stat-box"><i class="fa-solid fa-heart-pulse" style="color:var(--neon-magenta)"></i> HP: <span id="player-hp">100</span></div>
+                <div class="stat-box"><i class="fa-solid fa-network-wired" style="color:var(--neon-cyan)"></i> SCORE: <span id="player-score">0</span></div>
+                <div class="stat-box"><i class="fa-solid fa-terminal" style="color:var(--neon-lime)"></i> LEVEL: <span id="current-level">1</span></div>
+            </div>
+        </header>
+
+        <main class="game-screen">
+            
+            <section class="side-panel">
+                <div class="panel-box">
+                    <h3><i class="fa-solid fa-folder-open"></i> Perlengkapan</h3>
+                    <div class="inventory-status">
+                        <p>Nano-Credits: <span id="player-credits" style="color:var(--neon-lime)">0</span> NC</p>
+                    </div>
+                    <div class="shop-grid">
+                        <button class="btn-shop" onclick="beliItem('heal')">
+                            <span><i class="fa-solid fa-kit-medical" style="color:var(--neon-magenta)"></i> Injector HP</span>
+                            <small>Harga: 20 NC (+30 HP)</small>
+                        </button>
+                        <button class="btn-shop" onclick="beliItem('score')">
+                            <span><i class="fa-solid fa-box-archive" style="color:var(--neon-cyan)"></i> Decrypter</span>
+                            <small>Harga: 30 NC (+50 Poin)</small>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="main-panel">
+                <div class="terminal-box">
+                    <div class="terminal-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="terminal-title">DECIPHER_ENGINE_ACTIVE</span>
+                    </div>
+                    <div class="terminal-body" id="game-log">
+                        </div>
+                </div>
+
+                <div class="visual-engine">
+                    <div id="visual-object" class="matrix-node shape-lvl1"></div>
+                </div>
+
+                <div class="action-zone">
+                    <div class="options-grid" id="game-options">
+                        </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="system-footer">
+            <div class="console-history" id="console-output">>> Menginisialisasi sistem enkripsi matriks... Siap diretas!</div>
+            <div class="footer-actions">
+                <a href="hal.2.html" class="btn-primary-game"><i class="fa-solid fa-arrow-left"></i> Beranda</a>
+                <button class="btn-reboot" onclick="resetGame()"><i class="fa-solid fa-power-off"></i> Reboot</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
